@@ -1,6 +1,22 @@
 name = "riemann-hypothesis-lean4-adjudicator"
-version = "0.2.0"
-defaultTargets = ["RiemannHypothesisMathlib", "RiemannHypothesisAdjudication"]
+version = "0.3.0"
+defaultTargets = [
+  "RiemannHypothesisMathlib",
+  "RiemannHypothesisAdjudication",
+  "Stage1AnalyticReduction",
+  "Stage2EndgameSqueeze",
+  "Stage3ShortAndEnough",
+  "Stage4LongForms",
+  "Stage5Box3Elementary",
+  "Stage6Box1LandauWindow",
+  "Stage7Box2PolyaJutila",
+  "Stage8GramDeterminantCore",
+  "Stage9Box4SeesawUnfolding",
+  "Stage10Box5LocalStatement",
+  "Stage11Box6FillingSpread",
+  "Stage12RowVolumeCrudeRows",
+  "Stage13Box9FitTwists"
+]
 
 [[require]]
 name = "mathlib"
@@ -16,3 +32,68 @@ roots = ["RiemannHypothesisMathlib"]
 name = "RiemannHypothesisAdjudication"
 srcDir = "lean"
 roots = ["RiemannHypothesisAdjudication"]
+
+[[lean_lib]]
+name = "Stage1AnalyticReduction"
+srcDir = "lean"
+roots = ["Stage1AnalyticReduction"]
+
+[[lean_lib]]
+name = "Stage2EndgameSqueeze"
+srcDir = "lean"
+roots = ["Stage2EndgameSqueeze"]
+
+[[lean_lib]]
+name = "Stage3ShortAndEnough"
+srcDir = "lean"
+roots = ["Stage3ShortAndEnough"]
+
+[[lean_lib]]
+name = "Stage4LongForms"
+srcDir = "lean"
+roots = ["Stage4LongForms"]
+
+[[lean_lib]]
+name = "Stage5Box3Elementary"
+srcDir = "lean"
+roots = ["Stage5Box3Elementary"]
+
+[[lean_lib]]
+name = "Stage6Box1LandauWindow"
+srcDir = "lean"
+roots = ["Stage6Box1LandauWindow"]
+
+[[lean_lib]]
+name = "Stage7Box2PolyaJutila"
+srcDir = "lean"
+roots = ["Stage7Box2PolyaJutila"]
+
+[[lean_lib]]
+name = "Stage8GramDeterminantCore"
+srcDir = "lean"
+roots = ["Stage8GramDeterminantCore"]
+
+[[lean_lib]]
+name = "Stage9Box4SeesawUnfolding"
+srcDir = "lean"
+roots = ["Stage9Box4SeesawUnfolding"]
+
+[[lean_lib]]
+name = "Stage10Box5LocalStatement"
+srcDir = "lean"
+roots = ["Stage10Box5LocalStatement"]
+
+[[lean_lib]]
+name = "Stage11Box6FillingSpread"
+srcDir = "lean"
+roots = ["Stage11Box6FillingSpread"]
+
+[[lean_lib]]
+name = "Stage12RowVolumeCrudeRows"
+srcDir = "lean"
+roots = ["Stage12RowVolumeCrudeRows"]
+
+[[lean_lib]]
+name = "Stage13Box9FitTwists"
+srcDir = "lean"
+roots = ["Stage13Box9FitTwists"]

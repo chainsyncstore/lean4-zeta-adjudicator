@@ -1,0 +1,770 @@
+{
+  "generatedAt": "2026-11-28T08:07:15.414Z",
+  "root": "C:/DevWorkspace/IBW-RH-Translation/grh-lean/grh-compact/src",
+  "totals": {
+    "files": 794,
+    "reachableFromMain": 794,
+    "unreachableFromMain": 0,
+    "totalLines": 113621,
+    "totalCodeLines": 94837,
+    "totalDecls": 9128,
+    "newFiles": 219,
+    "newLines": 35167,
+    "libFiles": 573,
+    "libLines": 78423
+  },
+  "pillarCones": {
+    "Pillar_0_Analytic_Reduction": {
+      "totalFiles": 18,
+      "totalLines": 1912,
+      "newFiles": 2,
+      "newLines": 212,
+      "libFiles": 16,
+      "libLines": 1700
+    },
+    "Pillar_A_B_ShortAndEnough": {
+      "totalFiles": 710,
+      "totalLines": 102039,
+      "newFiles": 173,
+      "newLines": 27659,
+      "libFiles": 537,
+      "libLines": 74380
+    },
+    "Pillar_A_Seesaw": {
+      "totalFiles": 706,
+      "totalLines": 101401,
+      "newFiles": 169,
+      "newLines": 27021,
+      "libFiles": 537,
+      "libLines": 74380
+    },
+    "Pillar_A_Columns": {
+      "totalFiles": 371,
+      "totalLines": 50741,
+      "newFiles": 64,
+      "newLines": 10543,
+      "libFiles": 307,
+      "libLines": 40198
+    },
+    "Pillar_C_LongForms": {
+      "totalFiles": 785,
+      "totalLines": 112606,
+      "newFiles": 216,
+      "newLines": 34753,
+      "libFiles": 569,
+      "libLines": 77853
+    },
+    "Pillar_C_FitTwists_Selmer": {
+      "totalFiles": 738,
+      "totalLines": 103605,
+      "newFiles": 171,
+      "newLines": 26225,
+      "libFiles": 567,
+      "libLines": 77380
+    },
+    "Pillar_C_LiftVolumeHeight": {
+      "totalFiles": 712,
+      "totalLines": 102239,
+      "newFiles": 174,
+      "newLines": 27752,
+      "libFiles": 538,
+      "libLines": 74487
+    },
+    "Pillar_C_CrudeRows_Exchange": {
+      "totalFiles": 423,
+      "totalLines": 58863,
+      "newFiles": 91,
+      "newLines": 14550,
+      "libFiles": 332,
+      "libLines": 44313
+    },
+    "Data_Existence": {
+      "totalFiles": 209,
+      "totalLines": 28252,
+      "newFiles": 16,
+      "newLines": 2612,
+      "libFiles": 193,
+      "libLines": 25640
+    },
+    "Full_Main": {
+      "totalFiles": 794,
+      "totalLines": 113621,
+      "newFiles": 219,
+      "newLines": 35167,
+      "libFiles": 573,
+      "libLines": 78423
+    }
+  },
+  "byFolder": {
+    "Lib/Weil": {
+      "files": 67,
+      "lines": 9569,
+      "codeLines": 7620,
+      "decls": 915,
+      "reachable": 67
+    },
+    "Lib/Shimura": {
+      "files": 52,
+      "lines": 8541,
+      "codeLines": 7254,
+      "decls": 598,
+      "reachable": 52
+    },
+    "Lib/General": {
+      "files": 82,
+      "lines": 8464,
+      "codeLines": 6582,
+      "decls": 972,
+      "reachable": 82
+    },
+    "Lib/Adelic": {
+      "files": 56,
+      "lines": 7227,
+      "codeLines": 5612,
+      "decls": 730,
+      "reachable": 56
+    },
+    "Lib/Cohomology": {
+      "files": 45,
+      "lines": 7169,
+      "codeLines": 5957,
+      "decls": 679,
+      "reachable": 45
+    },
+    "Lib/ClassField": {
+      "files": 55,
+      "lines": 6768,
+      "codeLines": 5551,
+      "decls": 589,
+      "reachable": 55
+    },
+    "New/Filling": {
+      "files": 31,
+      "lines": 6528,
+      "codeLines": 5667,
+      "decls": 457,
+      "reachable": 31
+    },
+    "Lib/DiscreteSeries": {
+      "files": 50,
+      "lines": 6097,
+      "codeLines": 4972,
+      "decls": 538,
+      "reachable": 50
+    },
+    "Lib/PadicHodge": {
+      "files": 37,
+      "lines": 5904,
+      "codeLines": 4762,
+      "decls": 538,
+      "reachable": 37
+    },
+    "Lib/GaloisRep": {
+      "files": 32,
+      "lines": 4353,
+      "codeLines": 3838,
+      "decls": 216,
+      "reachable": 32
+    },
+    "New/Exchange": {
+      "files": 31,
+      "lines": 4289,
+      "codeLines": 3739,
+      "decls": 283,
+      "reachable": 31
+    },
+    "New/Selmer": {
+      "files": 32,
+      "lines": 4136,
+      "codeLines": 3680,
+      "decls": 193,
+      "reachable": 32
+    },
+    "Lib/PadicComparison": {
+      "files": 24,
+      "lines": 3541,
+      "codeLines": 2997,
+      "decls": 268,
+      "reachable": 24
+    },
+    "New/Rows": {
+      "files": 19,
+      "lines": 3250,
+      "codeLines": 2838,
+      "decls": 205,
+      "reachable": 19
+    },
+    "Lib/LocalGL": {
+      "files": 23,
+      "lines": 3243,
+      "codeLines": 2747,
+      "decls": 224,
+      "reachable": 23
+    },
+    "New/Seesaw": {
+      "files": 21,
+      "lines": 3164,
+      "codeLines": 2656,
+      "decls": 280,
+      "reachable": 21
+    },
+    "New/RealPlace": {
+      "files": 18,
+      "lines": 3135,
+      "codeLines": 2743,
+      "decls": 215,
+      "reachable": 18
+    },
+    "Lib/SiegelWeil": {
+      "files": 13,
+      "lines": 2325,
+      "codeLines": 2024,
+      "decls": 132,
+      "reachable": 13
+    },
+    "New/Lift": {
+      "files": 8,
+      "lines": 1881,
+      "codeLines": 1641,
+      "decls": 134,
+      "reachable": 8
+    },
+    "Lib/CM": {
+      "files": 11,
+      "lines": 1879,
+      "codeLines": 1564,
+      "decls": 142,
+      "reachable": 11
+    },
+    "Lib/GLn": {
+      "files": 16,
+      "lines": 1756,
+      "codeLines": 1431,
+      "decls": 157,
+      "reachable": 16
+    },
+    "New/Curve": {
+      "files": 12,
+      "lines": 1537,
+      "codeLines": 1363,
+      "decls": 83,
+      "reachable": 12
+    },
+    "New/Columns": {
+      "files": 7,
+      "lines": 1383,
+      "codeLines": 1216,
+      "decls": 102,
+      "reachable": 7
+    },
+    "New/TwistedHecke": {
+      "files": 8,
+      "lines": 1312,
+      "codeLines": 1139,
+      "decls": 68,
+      "reachable": 8
+    },
+    "New/Data": {
+      "files": 7,
+      "lines": 1240,
+      "codeLines": 923,
+      "decls": 158,
+      "reachable": 7
+    },
+    "Lib/Cyclotomic": {
+      "files": 5,
+      "lines": 880,
+      "codeLines": 798,
+      "decls": 36,
+      "reachable": 5
+    },
+    "New/DiscreteSeries": {
+      "files": 5,
+      "lines": 829,
+      "codeLines": 750,
+      "decls": 31,
+      "reachable": 5
+    },
+    "Lib/Analytic": {
+      "files": 5,
+      "lines": 707,
+      "codeLines": 617,
+      "decls": 40,
+      "reachable": 5
+    },
+    "New/Trace": {
+      "files": 4,
+      "lines": 485,
+      "codeLines": 408,
+      "decls": 38,
+      "reachable": 4
+    },
+    "New/Endgame": {
+      "files": 4,
+      "lines": 484,
+      "codeLines": 403,
+      "decls": 29,
+      "reachable": 4
+    },
+    "New/Patching": {
+      "files": 2,
+      "lines": 424,
+      "codeLines": 383,
+      "decls": 11,
+      "reachable": 2
+    },
+    "New/SiegelWeil": {
+      "files": 2,
+      "lines": 269,
+      "codeLines": 249,
+      "decls": 8,
+      "reachable": 2
+    },
+    "New/Heights": {
+      "files": 2,
+      "lines": 228,
+      "codeLines": 196,
+      "decls": 17,
+      "reachable": 2
+    },
+    "New": {
+      "files": 1,
+      "lines": 205,
+      "codeLines": 169,
+      "decls": 5,
+      "reachable": 1
+    },
+    "New/Forms": {
+      "files": 1,
+      "lines": 180,
+      "codeLines": 154,
+      "decls": 15,
+      "reachable": 1
+    },
+    "New/Core": {
+      "files": 2,
+      "lines": 112,
+      "codeLines": 91,
+      "decls": 10,
+      "reachable": 2
+    },
+    "New/GaloisRep": {
+      "files": 1,
+      "lines": 60,
+      "codeLines": 53,
+      "decls": 2,
+      "reachable": 1
+    },
+    "New/Weil": {
+      "files": 1,
+      "lines": 36,
+      "codeLines": 31,
+      "decls": 1,
+      "reachable": 1
+    },
+    "(root)": {
+      "files": 2,
+      "lines": 31,
+      "codeLines": 19,
+      "decls": 9,
+      "reachable": 2
+    }
+  },
+  "topHubs": [
+    {
+      "mod": "Lib.General.LinearAlgebra.Base",
+      "fanIn": 11,
+      "lines": 156,
+      "rel": "Lib/General/LinearAlgebra/Base.lean"
+    },
+    {
+      "mod": "Lib.Cohomology.Etale.TestRings",
+      "fanIn": 7,
+      "lines": 80,
+      "rel": "Lib/Cohomology/Etale/TestRings.lean"
+    },
+    {
+      "mod": "Lib.Adelic.Witt.FrameAction",
+      "fanIn": 6,
+      "lines": 191,
+      "rel": "Lib/Adelic/Witt/FrameAction.lean"
+    },
+    {
+      "mod": "Lib.General.Analysis.OstrowskiTaussky",
+      "fanIn": 6,
+      "lines": 107,
+      "rel": "Lib/General/Analysis/OstrowskiTaussky.lean"
+    },
+    {
+      "mod": "Lib.General.LinearAlgebra.CommonEigenvectors",
+      "fanIn": 6,
+      "lines": 134,
+      "rel": "Lib/General/LinearAlgebra/CommonEigenvectors.lean"
+    },
+    {
+      "mod": "Lib.Shimura.IntegralModel.NeatLevel",
+      "fanIn": 6,
+      "lines": 339,
+      "rel": "Lib/Shimura/IntegralModel/NeatLevel.lean"
+    },
+    {
+      "mod": "Lib.Adelic.Adeles.AdeleIdempotent",
+      "fanIn": 5,
+      "lines": 78,
+      "rel": "Lib/Adelic/Adeles/AdeleIdempotent.lean"
+    },
+    {
+      "mod": "Lib.Adelic.CuspForms.Petersson",
+      "fanIn": 5,
+      "lines": 192,
+      "rel": "Lib/Adelic/CuspForms/Petersson.lean"
+    },
+    {
+      "mod": "Lib.Adelic.Witt.SpaceOperations",
+      "fanIn": 5,
+      "lines": 228,
+      "rel": "Lib/Adelic/Witt/SpaceOperations.lean"
+    },
+    {
+      "mod": "Lib.ClassField.Places.AdeleNorm",
+      "fanIn": 5,
+      "lines": 168,
+      "rel": "Lib/ClassField/Places/AdeleNorm.lean"
+    },
+    {
+      "mod": "Lib.ClassField.Places.UnramifiedCharacters",
+      "fanIn": 5,
+      "lines": 137,
+      "rel": "Lib/ClassField/Places/UnramifiedCharacters.lean"
+    },
+    {
+      "mod": "Lib.CM.FormalGroup.FormalHeight",
+      "fanIn": 5,
+      "lines": 205,
+      "rel": "Lib/CM/FormalGroup/FormalHeight.lean"
+    },
+    {
+      "mod": "Lib.General.Algebra.AdicRingHomExt",
+      "fanIn": 5,
+      "lines": 145,
+      "rel": "Lib/General/Algebra/AdicRingHomExt.lean"
+    },
+    {
+      "mod": "Lib.General.Analysis.HolomorphicIntegral",
+      "fanIn": 5,
+      "lines": 124,
+      "rel": "Lib/General/Analysis/HolomorphicIntegral.lean"
+    },
+    {
+      "mod": "Lib.General.Groups.ValuationPair",
+      "fanIn": 5,
+      "lines": 399,
+      "rel": "Lib/General/Groups/ValuationPair.lean"
+    },
+    {
+      "mod": "Lib.General.LinearAlgebra.ExpSurjective",
+      "fanIn": 5,
+      "lines": 241,
+      "rel": "Lib/General/LinearAlgebra/ExpSurjective.lean"
+    },
+    {
+      "mod": "Lib.Weil.DualPair.PairSumNegation",
+      "fanIn": 5,
+      "lines": 251,
+      "rel": "Lib/Weil/DualPair/PairSumNegation.lean"
+    },
+    {
+      "mod": "Lib.Weil.DualPair.ThetaIntegralLaws",
+      "fanIn": 5,
+      "lines": 85,
+      "rel": "Lib/Weil/DualPair/ThetaIntegralLaws.lean"
+    },
+    {
+      "mod": "Lib.Weil.Lift.Staircase",
+      "fanIn": 5,
+      "lines": 217,
+      "rel": "Lib/Weil/Lift/Staircase.lean"
+    },
+    {
+      "mod": "Lib.Weil.MixedModel.EquivariantCoefficients",
+      "fanIn": 5,
+      "lines": 211,
+      "rel": "Lib/Weil/MixedModel/EquivariantCoefficients.lean"
+    }
+  ],
+  "topNewHubs": [
+    {
+      "mod": "New.Seesaw.IndexTypes",
+      "fanIn": 5,
+      "lines": 315,
+      "rel": "New/Seesaw/IndexTypes.lean"
+    },
+    {
+      "mod": "New.Trace.GoodIdempotent",
+      "fanIn": 4,
+      "lines": 175,
+      "rel": "New/Trace/GoodIdempotent.lean"
+    },
+    {
+      "mod": "New.Columns.ColumnDefs",
+      "fanIn": 3,
+      "lines": 102,
+      "rel": "New/Columns/ColumnDefs.lean"
+    },
+    {
+      "mod": "New.Columns.SizeEstimates",
+      "fanIn": 3,
+      "lines": 104,
+      "rel": "New/Columns/SizeEstimates.lean"
+    },
+    {
+      "mod": "New.Curve.LiveSum",
+      "fanIn": 3,
+      "lines": 103,
+      "rel": "New/Curve/LiveSum.lean"
+    },
+    {
+      "mod": "New.Data.Weights",
+      "fanIn": 3,
+      "lines": 55,
+      "rel": "New/Data/Weights.lean"
+    },
+    {
+      "mod": "New.Exchange.AlgebraicPartDefs",
+      "fanIn": 3,
+      "lines": 256,
+      "rel": "New/Exchange/AlgebraicPartDefs.lean"
+    },
+    {
+      "mod": "New.Exchange.ExchangeTheorem",
+      "fanIn": 3,
+      "lines": 47,
+      "rel": "New/Exchange/ExchangeTheorem.lean"
+    },
+    {
+      "mod": "New.Exchange.TriangleLevelExponent",
+      "fanIn": 3,
+      "lines": 176,
+      "rel": "New/Exchange/TriangleLevelExponent.lean"
+    },
+    {
+      "mod": "New.Filling.AmplitudeSums",
+      "fanIn": 3,
+      "lines": 221,
+      "rel": "New/Filling/AmplitudeSums.lean"
+    },
+    {
+      "mod": "New.Filling.BesselSystem",
+      "fanIn": 3,
+      "lines": 112,
+      "rel": "New/Filling/BesselSystem.lean"
+    },
+    {
+      "mod": "New.Filling.BoxPartition",
+      "fanIn": 3,
+      "lines": 565,
+      "rel": "New/Filling/BoxPartition.lean"
+    },
+    {
+      "mod": "New.Filling.StableCells",
+      "fanIn": 3,
+      "lines": 101,
+      "rel": "New/Filling/StableCells.lean"
+    },
+    {
+      "mod": "New.RealPlace.BesselOrthonormal",
+      "fanIn": 3,
+      "lines": 27,
+      "rel": "New/RealPlace/BesselOrthonormal.lean"
+    },
+    {
+      "mod": "New.Rows.LineCoordinates",
+      "fanIn": 3,
+      "lines": 273,
+      "rel": "New/Rows/LineCoordinates.lean"
+    }
+  ],
+  "translationCoverage": {
+    "updatedAt": "2026-11-28T11:56:03.904Z",
+    "leanWorkspace": "C:/DevWorkspace/FBP/scratch/mathlib-lean4-workspace",
+    "toolchain": "leanprover/lean4:v4.15.0",
+    "totalStages": 13,
+    "totalKernelCheckedTheorems": 99,
+    "totalTranslatedLines": 2698,
+    "axiomsAllowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "stages": [
+      {
+        "stage": 1,
+        "box": "Pillar 0 (Analytic Reduction)",
+        "file": "Stage1AnalyticReduction.lean",
+        "theorems": 8,
+        "upstream": [
+          "New.Main",
+          "New.Endgame.PrimeError",
+          "New.Endgame.OneSidedCriterion"
+        ],
+        "lines": 305,
+        "bytes": 14562,
+        "sha256": "138b536d264e31fa4c8b2c1655f2078401d212e246dd8c18c8fe184fafd68aa3"
+      },
+      {
+        "stage": 2,
+        "box": "Endgame Squeeze (star_inequality)",
+        "file": "Stage2EndgameSqueeze.lean",
+        "theorems": 7,
+        "upstream": [
+          "New.Main",
+          "New.Endgame.ShortAndEnough",
+          "New.Endgame.LongForms"
+        ],
+        "lines": 238,
+        "bytes": 12261,
+        "sha256": "53e2cb5c6397aebae547c0f5b9c52bc60f5e26af705d95b8c68905ad306486b6"
+      },
+      {
+        "stage": 3,
+        "box": "Pillars A & B (Short & Enough)",
+        "file": "Stage3ShortAndEnough.lean",
+        "theorems": 7,
+        "upstream": [
+          "New.Heights.OneDeterminant",
+          "New.Endgame.ShortAndEnough",
+          "New.Endgame.LongForms"
+        ],
+        "lines": 252,
+        "bytes": 13109,
+        "sha256": "87b1c7e993490326ecf505e2a0cedf0e5d0eec1dd49199e196cac19589365bc0"
+      },
+      {
+        "stage": 4,
+        "box": "Pillar C (Integral Forms Long)",
+        "file": "Stage4LongForms.lean",
+        "theorems": 9,
+        "upstream": [
+          "New.Heights.Heights",
+          "New.Endgame.LongForms"
+        ],
+        "lines": 251,
+        "bytes": 12881,
+        "sha256": "db42f7d2f46501ff365e66e8892b6fec0070a59bcb9d46048f69a8ed3fc97100"
+      },
+      {
+        "stage": 5,
+        "box": "Tier 1 Box #3 (Product Formula, Behrend, Class-Group)",
+        "file": "Stage5Box3Elementary.lean",
+        "theorems": 6,
+        "upstream": [
+          "New.Heights.Heights",
+          "New.Data.DataExist"
+        ],
+        "lines": 356,
+        "bytes": 17181,
+        "sha256": "f63c707aedfb7ccf273d03aad82296a34a648057db74621e0d25c9b7bce15d0a"
+      },
+      {
+        "stage": 6,
+        "box": "Tier 1 Box #1 (Window Shift & Polar Landau)",
+        "file": "Stage6Box1LandauWindow.lean",
+        "theorems": 6,
+        "upstream": [
+          "New.Endgame.OneSidedCriterion",
+          "Lib.Analytic.Landau.PolarLandau"
+        ],
+        "lines": 254,
+        "bytes": 13901,
+        "sha256": "f84eb27d8b7a172a1798584018da111a87668876eda83803cac16804f052d996"
+      },
+      {
+        "stage": 7,
+        "box": "Tier 1 Box #2 (Polya-Vinogradov & Jutila)",
+        "file": "Stage7Box2PolyaJutila.lean",
+        "theorems": 6,
+        "upstream": [
+          "Lib.Analytic.PolyaVinogradov.PolyaVinogradov",
+          "Lib.Analytic.QuadraticTwist.ZeroFreeTwist"
+        ],
+        "lines": 248,
+        "bytes": 13410,
+        "sha256": "45f015276c6a2bf16f65ab229c0ed13ad0d7f5e7aec58427da80c79d485954fe"
+      },
+      {
+        "stage": 8,
+        "box": "Boxes #7/#8 (Gram Determinant Core)",
+        "file": "Stage8GramDeterminantCore.lean",
+        "theorems": 9,
+        "upstream": [
+          "New.Heights.OneDeterminant",
+          "New.Rows.LiftVolumeHeight"
+        ],
+        "lines": 183,
+        "bytes": 10682,
+        "sha256": "429883a5e93ffda501f3ef564ecd09578db449797cd305a9eed8de62b5febc2f"
+      },
+      {
+        "stage": 9,
+        "box": "Box #4 (Seesaw Unfolding Core)",
+        "file": "Stage9Box4SeesawUnfolding.lean",
+        "theorems": 10,
+        "upstream": [
+          "New.Seesaw.SeesawTheorem"
+        ],
+        "lines": 145,
+        "bytes": 7916,
+        "sha256": "51e323b69194d0ba97a32d03ebadb0ea6ad7828d0c6bebf8ee71231e34ed6ec4"
+      },
+      {
+        "stage": 10,
+        "box": "Box #5 (Local Statement / Divisibility Core)",
+        "file": "Stage10Box5LocalStatement.lean",
+        "theorems": 10,
+        "upstream": [
+          "New.Columns.LocalStatement"
+        ],
+        "lines": 129,
+        "bytes": 7125,
+        "sha256": "eb43e731935836846338d880d746ceeafad21d8810f29787062f377801cc98ec"
+      },
+      {
+        "stage": 11,
+        "box": "Box #6 (Filling / Spread Core)",
+        "file": "Stage11Box6FillingSpread.lean",
+        "theorems": 7,
+        "upstream": [
+          "New.Filling.FillingTheorem"
+        ],
+        "lines": 125,
+        "bytes": 6690,
+        "sha256": "8ac392a8a95fba16ad57b5452495a77121280344c06c9bb340377b1e4386f816"
+      },
+      {
+        "stage": 12,
+        "box": "Boxes #7/#8 Remaining (Row Volume & Crude Rows)",
+        "file": "Stage12RowVolumeCrudeRows.lean",
+        "theorems": 7,
+        "upstream": [
+          "New.Rows.RowVolume",
+          "New.Exchange.CrudeRows"
+        ],
+        "lines": 99,
+        "bytes": 5248,
+        "sha256": "300592e28f47875ee1349fec4657947171f5fd3d8c8c91c7deb752a0fe2385b9"
+      },
+      {
+        "stage": 13,
+        "box": "Box #9 (Fit Twists / Prime Budgets)",
+        "file": "Stage13Box9FitTwists.lean",
+        "theorems": 7,
+        "upstream": [
+          "New.Selmer.FitTwistsExist"
+        ],
+        "lines": 113,
+        "bytes": 5874,
+        "sha256": "b07aefe1cd39716639629b3e04dbcacde0f83d0e26f99a7b286b2d84e4b1ef50"
+      }
+    ]
+  }
+}
