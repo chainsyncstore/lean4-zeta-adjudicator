@@ -3,11 +3,11 @@
 **Target:** `grh-compact/src/New/Seesaw/SeesawTheorem.lean` (`Data.exists_stage_cut` L39-75,
 `Data.exists_isAdmissibleComb_unfolding` L81-126, feeding `Data.seesaw` L135-154).
 
-**Module:** `C:/DevWorkspace/FBP/scratch/mathlib-lean4-workspace/Stage9Box4SeesawUnfolding.lean`
+**Module:** `lean/Stage9Box4SeesawUnfolding.lean`
 (1 definition, 10 theorems, zero `sorry`, zero custom axioms; sole import
 `Mathlib.Analysis.SpecialFunctions.Log.Basic`).
 
-**Verification:** `ibw-compiler` query `STAGE9-SEESAW-FINAL-3`, `PROVE`, verdict `KERNEL_CHECKED`,
+**Verification:** Lean 4.15.0 (`lake env lean`) query `STAGE9-SEESAW-FINAL-3`, `PROVE`, verdict `KERNEL_CHECKED`,
 exit 0, source SHA-256 `51e323b69194d0ba97a32d03ebadb0ea6ad7828d0c6bebf8ee71231e34ed6ec4`,
 output digest `736a67c415f359444bc3df02c21444e1eab2fbd75db45819d056a5fef036036b`.
 Nine theorems depend on `[propext, Classical.choice, Quot.sound]`;

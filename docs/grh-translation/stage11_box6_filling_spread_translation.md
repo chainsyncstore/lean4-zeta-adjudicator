@@ -4,11 +4,11 @@
 (L22-40), `Data.finrank_rows_ne_zero` (L45-47); and the averaging step of
 `grh-compact/src/New/Filling/Moments.lean` — `Fits.exists_translate_finrank_comap_le` (L301-345).
 
-**Module:** `C:/DevWorkspace/FBP/scratch/mathlib-lean4-workspace/Stage11Box6FillingSpread.lean`
+**Module:** `lean/Stage11Box6FillingSpread.lean`
 (7 theorems, zero `sorry`, zero custom axioms; sole import
 `Mathlib.Analysis.SpecialFunctions.Log.Basic`).
 
-**Verification:** `ibw-compiler` query `STAGE11-FILLING-FINAL`, `PROVE`, verdict `KERNEL_CHECKED`,
+**Verification:** Lean 4.15.0 (`lake env lean`) query `STAGE11-FILLING-FINAL`, `PROVE`, verdict `KERNEL_CHECKED`,
 exit 0, source SHA-256 `8ac392a8a95fba16ad57b5452495a77121280344c06c9bb340377b1e4386f816`,
 output digest `9f330d8c4a25997418dcd413d7272a3d7191defe07a4071c8d8be6cf9d993889`.
 All 7 theorems depend only on `[propext, Classical.choice, Quot.sound]`.

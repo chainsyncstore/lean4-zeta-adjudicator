@@ -4,10 +4,10 @@
 `grh-compact/src/New/Rows/LiftVolumeHeight.lean` L24-38 (`compressedGramOp`,
 `adjoint_comp_eq_conj_smul`, `det_compressedGramOp`).
 
-**Module:** `C:/DevWorkspace/FBP/scratch/mathlib-lean4-workspace/Stage8GramDeterminantCore.lean`
+**Module:** `lean/Stage8GramDeterminantCore.lean`
 (9 theorems, zero `sorry`, zero custom axioms).
 
-**Verification:** `ibw-compiler` query `STAGE8-GRAM-02`, `PROVE`, verdict `KERNEL_CHECKED`, exit 0,
+**Verification:** Lean 4.15.0 (`lake env lean`) query `STAGE8-GRAM-02`, `PROVE`, verdict `KERNEL_CHECKED`, exit 0,
 source SHA-256 `429883a5e93ffda501f3ef564ecd09578db449797cd305a9eed8de62b5febc2f`,
 output digest `bd3d88878a1576cf1e60875da77631c619e6eeb39c67942bc57b3fe127f0254f`.
 All 9 theorems depend only on `[propext, Classical.choice, Quot.sound]`

@@ -1,8 +1,8 @@
 # Stage 2 Translation & Simplification: Endgame Covolume Squeeze
 
 > [!IMPORTANT]
-> **Scope:** The top-level endgame squeeze of `lsernau/grh-lean` (`grh-compact`), covering [New/Main.lean](file:///C:/DevWorkspace/IBW-RH-Translation/grh-lean/grh-compact/src/New/Main.lean) (`204` lines), [New/Endgame/ShortAndEnough.lean](file:///C:/DevWorkspace/IBW-RH-Translation/grh-lean/grh-compact/src/New/Endgame/ShortAndEnough.lean) (`178` lines), and [New/Endgame/LongForms.lean](file:///C:/DevWorkspace/IBW-RH-Translation/grh-lean/grh-compact/src/New/Endgame/LongForms.lean) (`92` lines).
-> **Our Clean Lean 4.15.0 + Mathlib Formalization:** [Stage2EndgameSqueeze.lean](file:///C:/DevWorkspace/FBP/scratch/mathlib-lean4-workspace/Stage2EndgameSqueeze.lean) (zero `sorry`, zero custom axioms, verified via `ibw-compiler`).
+> **Scope:** The top-level endgame squeeze of `lsernau/grh-lean` (`grh-compact`), covering [New/Main.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean) (`204` lines), [New/Endgame/ShortAndEnough.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean) (`178` lines), and [New/Endgame/LongForms.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean) (`92` lines).
+> **Our Clean Lean 4.15.0 + Mathlib Formalization:** [Stage2EndgameSqueeze.lean](../../lean/Stage2EndgameSqueeze.lean) (zero `sorry`, zero custom axioms, verified via Lean 4.15.0 (`lake env lean`)).
 
 ---
 
@@ -42,13 +42,13 @@ flowchart TD
 
 | Theorem in `Stage2EndgameSqueeze.lean` | Upstream Source (`grh-compact/src/`) | Key Cancellation / Mathematical Content |
 |---|---|---|
-| `stage2_heightPerRow_le` (**S2-1**) | [ShortAndEnough.lean](file:///C:/DevWorkspace/IBW-RH-Translation/grh-lean/grh-compact/src/New/Endgame/ShortAndEnough.lean#L48-L70) | Level prime $N$ cancels `m * a * (w + G)` identically against the $m$ theta-lift excesses |
-| `stage2_integral_forms_long_core` (**S2-2**) | [LongForms.lean](file:///C:/DevWorkspace/IBW-RH-Translation/grh-lean/grh-compact/src/New/Endgame/LongForms.lean#L63-L71) | Product formula `HeightLe.nonneg` on $(\mathfrak{z}(\theta)/\mathfrak{z}(1))^2(\mathfrak{z}(1)^2/\mathfrak{z}(\theta)^2) = 1$ yields Theorem C |
-| `stage2_crude_neg_h_bound` (**S2-3**) | [New/Main.lean](file:///C:/DevWorkspace/IBW-RH-Translation/grh-lean/grh-compact/src/New/Main.lean#L128-L131) | Bounds `-h ≤ b² x⁹⁹` for the `(d - n)` missing dimensions |
-| `stage2_covolume_squeeze_before_div` (**S2-4**) | [New/Main.lean](file:///C:/DevWorkspace/IBW-RH-Translation/grh-lean/grh-compact/src/New/Main.lean#L132-L141) | Cancels `b²` in `(4/b²) d · (b² x⁹⁹) = 4 d x⁹⁹` |
-| `stage2_star_inequality` (**S2-5**) | [New/Main.lean](file:///C:/DevWorkspace/IBW-RH-Translation/grh-lean/grh-compact/src/New/Main.lean#L121-L145) | Divides by `d > 0`, cancels `h_main`, proves `m * rem ≤ (log b)² * 𝓑` |
-| `stage2_primeError_bound_of_star_and_window` (**S2-6**) | [New/Main.lean](file:///C:/DevWorkspace/IBW-RH-Translation/grh-lean/grh-compact/src/New/Main.lean#L149-L167) | Isolates $R_{N_0}(x)$ via `Data.remainder_eq` + Pillar 0 window shift, exposing the `1/m` saving |
-| `stage2_endgame_full_chain` (**S2-7**) | [New/Main.lean](file:///C:/DevWorkspace/IBW-RH-Translation/grh-lean/grh-compact/src/New/Main.lean#L121-L167) | End-to-end assembly from `CovolumeSqueezeData` (Theorems A, B, C) directly to `R_x ≤ target` |
+| `stage2_heightPerRow_le` (**S2-1**) | [ShortAndEnough.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L48-L70) | Level prime $N$ cancels `m * a * (w + G)` identically against the $m$ theta-lift excesses |
+| `stage2_integral_forms_long_core` (**S2-2**) | [LongForms.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean#L63-L71) | Product formula `HeightLe.nonneg` on $(\mathfrak{z}(\theta)/\mathfrak{z}(1))^2(\mathfrak{z}(1)^2/\mathfrak{z}(\theta)^2) = 1$ yields Theorem C |
+| `stage2_crude_neg_h_bound` (**S2-3**) | [New/Main.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L128-L131) | Bounds `-h ≤ b² x⁹⁹` for the `(d - n)` missing dimensions |
+| `stage2_covolume_squeeze_before_div` (**S2-4**) | [New/Main.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L132-L141) | Cancels `b²` in `(4/b²) d · (b² x⁹⁹) = 4 d x⁹⁹` |
+| `stage2_star_inequality` (**S2-5**) | [New/Main.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L121-L145) | Divides by `d > 0`, cancels `h_main`, proves `m * rem ≤ (log b)² * 𝓑` |
+| `stage2_primeError_bound_of_star_and_window` (**S2-6**) | [New/Main.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L149-L167) | Isolates $R_{N_0}(x)$ via `Data.remainder_eq` + Pillar 0 window shift, exposing the `1/m` saving |
+| `stage2_endgame_full_chain` (**S2-7**) | [New/Main.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L121-L167) | End-to-end assembly from `CovolumeSqueezeData` (Theorems A, B, C) directly to `R_x ≤ target` |
 
 ---
 

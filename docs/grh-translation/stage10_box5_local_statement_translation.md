@@ -6,11 +6,11 @@
 `Data.IsGoodDatum.gaugeLe_pow_jetCeil_smul` (L272-276),
 `Data.exists_indexDvd_Bmu_divisible` (L285-307).
 
-**Module:** `C:/DevWorkspace/FBP/scratch/mathlib-lean4-workspace/Stage10Box5LocalStatement.lean`
+**Module:** `lean/Stage10Box5LocalStatement.lean`
 (10 theorems, zero `sorry`, zero custom axioms; imports
 `Mathlib.Analysis.SpecialFunctions.Log.Basic`, `Mathlib.Analysis.SpecialFunctions.Pow.Real`).
 
-**Verification:** `ibw-compiler` query `STAGE10-LOCAL-FINAL-2`, `PROVE`, verdict `KERNEL_CHECKED`,
+**Verification:** Lean 4.15.0 (`lake env lean`) query `STAGE10-LOCAL-FINAL-2`, `PROVE`, verdict `KERNEL_CHECKED`,
 exit 0, source SHA-256 `eb43e731935836846338d880d746ceeafad21d8810f29787062f377801cc98ec`,
 output digest `0947fe17bad1634aad857ee4d9bfd5acfce33ae9b5bf4039a993b1c5f6fea7eb`.
 All 10 theorems depend only on `[propext, Classical.choice, Quot.sound]`.

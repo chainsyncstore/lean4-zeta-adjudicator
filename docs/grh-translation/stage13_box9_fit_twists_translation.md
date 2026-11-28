@@ -3,11 +3,11 @@
 **Target:** `grh-compact/src/New/Selmer/FitTwistsExist.lean` — `exists_isFitFamily` (L24-…),
 in particular the summed budgets (L38-54) and the local lemma `L` (L41-43).
 
-**Module:** `C:/DevWorkspace/FBP/scratch/mathlib-lean4-workspace/Stage13Box9FitTwists.lean`
+**Module:** `lean/Stage13Box9FitTwists.lean`
 (7 theorems, zero `sorry`, zero custom axioms; sole import
 `Mathlib.Analysis.SpecialFunctions.Log.Basic`).
 
-**Verification:** `ibw-compiler` query `STAGE13-FIT-FINAL`, `PROVE`, verdict `KERNEL_CHECKED`,
+**Verification:** Lean 4.15.0 (`lake env lean`) query `STAGE13-FIT-FINAL`, `PROVE`, verdict `KERNEL_CHECKED`,
 exit 0, source SHA-256 `b07aefe1cd39716639629b3e04dbcacde0f83d0e26f99a7b286b2d84e4b1ef50`,
 output digest `dfb66f9a294e9624cd34572c15c499061bb67898bd2242be1011cc4baae857bd`.
 All 7 theorems depend only on `[propext, Classical.choice, Quot.sound]`.

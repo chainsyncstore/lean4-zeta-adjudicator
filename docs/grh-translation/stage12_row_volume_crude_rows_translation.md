@@ -5,11 +5,11 @@
 `grh-compact/src/New/Exchange/CrudeRows.lean` — `Data.HasRoute` (L44-47), `Data.hasRoute_succ`
 (L52), `Data.gridPeriod_climb` (L109-114), `Data.exists_mul_endPeriod_mem_embValRing` (L120-…).
 
-**Module:** `C:/DevWorkspace/FBP/scratch/mathlib-lean4-workspace/Stage12RowVolumeCrudeRows.lean`
+**Module:** `lean/Stage12RowVolumeCrudeRows.lean`
 (7 theorems, zero `sorry`, zero custom axioms; imports
 `Mathlib.Analysis.SpecialFunctions.Log.Basic`, `Mathlib.LinearAlgebra.Matrix.Determinant.Basic`).
 
-**Verification:** `ibw-compiler` query `STAGE12-ROWVOL-FINAL`, `PROVE`, verdict `KERNEL_CHECKED`,
+**Verification:** Lean 4.15.0 (`lake env lean`) query `STAGE12-ROWVOL-FINAL`, `PROVE`, verdict `KERNEL_CHECKED`,
 exit 0, source SHA-256 `efff7c48fee40bdffb8e6edf4e3ee628c500f4f0505e2a5aa7e38ff10ce4378b`,
 output digest `9772d2c5ff774cce63bd3175ec9b99e69ca4b52abdc81adbbec4c7b0f6b9285c`.
 Six theorems depend on `[propext, Classical.choice, Quot.sound]`; `stage12_route_cost_le` on

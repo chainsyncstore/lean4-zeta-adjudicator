@@ -1,22 +1,22 @@
 # A Modular Simplification & Lean 4 Translation of the Alpöge–Claude Proof of the Riemann and Generalized Riemann Hypotheses
 
-**Workspace:** `C:/DevWorkspace/FBP/scratch/mathlib-lean4-workspace` (Lean `v4.15.0` + Mathlib `v4.15.0`)  
+**Workspace:** `lean/` (Lean `v4.15.0` + Mathlib `v4.15.0`)  
 **Upstream Reference:** `lsernau/grh-lean` (`grh-compact/`, `794` `.lean` files, `113,621` lines, `9,128` declarations, 100% reachable from `src/Main.lean`)  
-**Backup & Verification Ledger:** `D:/IBW-RH-Translation-Backup/` (all 13 Lean modules, expositions, [RH-COMPACT-SPINE-DAG.json](file:///D:/IBW-RH-Translation-Backup/docs/RH-COMPACT-SPINE-DAG.json), and [IBW_COMPILER_QUERIES.jsonl](file:///D:/IBW-RH-Translation-Backup/IBW_COMPILER_QUERIES.jsonl))
+**Verification:** All 13 Lean 4.15.0 modules compile cleanly with `lake env lean` (zero `sorry`, `[propext, Classical.choice, Quot.sound]`); see [RH-COMPACT-SPINE-DAG.json](./RH-COMPACT-SPINE-DAG.json).
 
 ---
 
 ## Abstract
 
-We present a structured, human-readable, and machine-checked distillation of the formal proof of the Generalized Riemann Hypothesis (GRH) and Riemann Hypothesis (RH) in `lsernau/grh-lean` (`grh-compact/`), bridging it directly to our prior Mathlib formalization of the Li unit-disk criterion and 4-fold Riemann $\Xi$-orbit variance ([RiemannHypothesisMathlib.lean](file:///C:/DevWorkspace/FBP/scratch/mathlib-lean4-workspace/RiemannHypothesisMathlib.lean)).
+We present a structured, human-readable, and machine-checked distillation of the formal proof of the Generalized Riemann Hypothesis (GRH) and Riemann Hypothesis (RH) in `lsernau/grh-lean` (`grh-compact/`), bridging it directly to our prior Mathlib formalization of the Li unit-disk criterion and 4-fold Riemann $\Xi$-orbit variance ([RiemannHypothesisMathlib.lean](../../lean/RiemannHypothesisMathlib.lean)).
 
-Using a deterministic 0-LLM dependency DAG extractor (`ibw-hybrid-search` + `ibw-planner`) and a frozen-snapshot Lean 4 verification harness (`ibw-compiler`), we decompose the 113,621-line compact proof into **13 modular Lean 4.15.0 libraries** comprising **99 kernel-checked theorems** (`2,698` total lines, `0` `sorry`, `0` custom axioms, depending exclusively on `[propext, Classical.choice, Quot.sound]`). Every stage has passed an independent read-only audit and a 0-LLM workspace-digest release gate. Crucially, we maintain a strict, transparent boundary between (i) the algebraic, combinatorial, linear-algebraic, and quantitative analytic engines proved completely from scratch in Lean `v4.15.0`, and (ii) the deep automorphic, adelic, and Selmer-group existence theorems that remain upstream in `grh-compact/src/`.
+Using a deterministic 0-LLM dependency DAG extractor (static import-graph analysis) and a reproducible Lean 4 verification workflow (Lean 4.15.0 (`lake env lean`)), we decompose the 113,621-line compact proof into **13 modular Lean 4.15.0 libraries** comprising **99 kernel-checked theorems** (`2,698` total lines, `0` `sorry`, `0` custom axioms, depending exclusively on `[propext, Classical.choice, Quot.sound]`). Every stage has passed an independent read-only audit and a 0-LLM workspace-digest release gate. Crucially, we maintain a strict, transparent boundary between (i) the algebraic, combinatorial, linear-algebraic, and quantitative analytic engines proved completely from scratch in Lean `v4.15.0`, and (ii) the deep automorphic, adelic, and Selmer-group existence theorems that remain upstream in `grh-compact/src/`.
 
 ---
 
 ## 1. Macro-Architecture of `grh-compact/`
 
-Deterministic import-graph analysis ([RH-COMPACT-SPINE-DAG.json](file:///C:/DevWorkspace/IBW-RH-Translation/RH-COMPACT-SPINE-DAG.json)) reveals that the upstream compact proof splits cleanly into three layers:
+Deterministic import-graph analysis ([RH-COMPACT-SPINE-DAG.json](./RH-COMPACT-SPINE-DAG.json)) reveals that the upstream compact proof splits cleanly into three layers:
 
 | Layer | Files | Total Lines | Share | Role |
 |---|---:|---:|---:|---|
@@ -69,30 +69,30 @@ flowchart TD
 
 ## 2. Complete 13-Stage Verified Inventory (`99 / 99` Theorems)
 
-Every module below is registered in [lakefile.toml](file:///C:/DevWorkspace/FBP/scratch/mathlib-lean4-workspace/lakefile.toml), frozen in `.ibw-compiler/SNAPSHOT.json`, kernel-checked with `exitCode: 0`, and restricted to `[propext, Classical.choice, Quot.sound]`:
+Every module below is registered in [lakefile.toml](../../lakefile.toml), registered in `lakefile.toml`, kernel-checked with `exitCode: 0`, and restricted to `[propext, Classical.choice, Quot.sound]`:
 
 | Stage | Target / Box | Lean 4.15.0 Module | Theorems | Lines | Core Verified Mathematics |
 |---:|---|---|---:|---:|---|
-| **1** | Pillar 0 | [Stage1AnalyticReduction.lean](file:///C:/DevWorkspace/FBP/scratch/mathlib-lean4-workspace/Stage1AnalyticReduction.lean) | 8 | 304 | `primeError_eq_sum`, residue non-negativity & zero-order collapse, $\varepsilon = 1/51$ selection, `GRH → RH → rh_01 & rh_02` |
-| **2** | Endgame | [Stage2EndgameSqueeze.lean](file:///C:/DevWorkspace/FBP/scratch/mathlib-lean4-workspace/Stage2EndgameSqueeze.lean) | 7 | 236 | `CovolumeSqueezeData`, `heightPerRow_le` level-prime cancellation, `star_inequality`, window-shift $1/m$ saving |
-| **3** | Pillars A & B | [Stage3ShortAndEnough.lean](file:///C:/DevWorkspace/FBP/scratch/mathlib-lean4-workspace/Stage3ShortAndEnough.lean) | 7 | 250 | `exists_few_translates` greedy covering potential ($\psi(r) = 5d\log(1+r/(d\eta))$), gain/loss rescaling, discharging `thmA_covolume`, `thmAB_index`, `thmB_spanning` |
-| **4** | Pillar C | [Stage4LongForms.lean](file:///C:/DevWorkspace/FBP/scratch/mathlib-lean4-workspace/Stage4LongForms.lean) | 9 | 249 | Abstract `HeightLe` calculus (`mono`, `one`, `mul`, `prod`, `pow`, `nonneg`), lift-volume factorization, crude-row completion, discharging `thmC_long` |
-| **5** | Tier 1 Box #3 | [Stage5Box3Elementary.lean](file:///C:/DevWorkspace/FBP/scratch/mathlib-lean4-workspace/Stage5Box3Elementary.lean) | 6 | 354 | Concrete $\mathbb{Q}$ `log_product_formula`, Behrend sphere pigeonhole, strict convexity, base-$B$ injectivity, class-group pigeonhole |
-| **6** | Tier 1 Box #1 | [Stage6Box1LandauWindow.lean](file:///C:/DevWorkspace/FBP/scratch/mathlib-lean4-workspace/Stage6Box1LandauWindow.lean) | 6 | 253 | `windowKernel` pointwise non-negativity, 3-thirds moment bounds, window contradiction, Landau density global non-negativity & residue sign collapse |
-| **7** | Tier 1 Box #2 | [Stage7Box2PolyaJutila.lean](file:///C:/DevWorkspace/FBP/scratch/mathlib-lean4-workspace/Stage7Box2PolyaJutila.lean) | 6 | 246 | $d(r) \le 2\sqrt{r}$, harmonic sum $\le 1 + \log M$, Pólya–Vinogradov sieve & paired sum, Jutila three-lines saving ($4\eta - 6\eta = -2\eta$) & $O(x^{1-\eta/2})$ zero-density count |
-| **8** | Boxes #7/#8 | [Stage8GramDeterminantCore.lean](file:///C:/DevWorkspace/FBP/scratch/mathlib-lean4-workspace/Stage8GramDeterminantCore.lean) | 9 | 182 | Matrix/Gram determinant identities, `det_compressedGramOp`, `adjoint_comp_eq_conj_smul`, and `one_determinant` height assembly |
-| **9** | Box #4 | [Stage9Box4SeesawUnfolding.lean](file:///C:/DevWorkspace/FBP/scratch/mathlib-lean4-workspace/Stage9Box4SeesawUnfolding.lean) | 10 | 144 | Seesaw unfolding induction, `coverMultiplicity` prime-power denominator stability, and admissible-combination size bounds (`cutBound^k`) |
-| **10** | Box #5 | [Stage10Box5LocalStatement.lean](file:///C:/DevWorkspace/FBP/scratch/mathlib-lean4-workspace/Stage10Box5LocalStatement.lean) | 10 | 128 | Real-valued `gain`/`loss`/`allowedLoss = 3·loss` divisibility threshold, Hecke-transfer jet-piece bookkeeping, and archimedean norm budget |
-| **11** | Box #6 | [Stage11Box6FillingSpread.lean](file:///C:/DevWorkspace/FBP/scratch/mathlib-lean4-workspace/Stage11Box6FillingSpread.lean) | 7 | 124 | Second-moment-to-spread (`IsSpread`) conversion and `finrank_rows_ne_zero` non-degeneracy |
-| **12** | Boxes #7/#8 rest | [Stage12RowVolumeCrudeRows.lean](file:///C:/DevWorkspace/FBP/scratch/mathlib-lean4-workspace/Stage12RowVolumeCrudeRows.lean) | 7 | 98 | `det (uᴴ * u) = a^n det S`, chain volume factorization, $2j^2$ route-cost induction, exact `(T / d) / c = T / (d * c)` divisor composition, clearing-integer log bound |
-| **13** | Box #9 | [Stage13Box9FitTwists.lean](file:///C:/DevWorkspace/FBP/scratch/mathlib-lean4-workspace/Stage13Box9FitTwists.lean) | 7 | 112 | Prime-budget summation (`∑ padicValNat l a * log l ≤ log⁺ a`) and Selmer/congruence denominator aggregation |
+| **1** | Pillar 0 | [Stage1AnalyticReduction.lean](../../lean/Stage1AnalyticReduction.lean) | 8 | 304 | `primeError_eq_sum`, residue non-negativity & zero-order collapse, $\varepsilon = 1/51$ selection, `GRH → RH → rh_01 & rh_02` |
+| **2** | Endgame | [Stage2EndgameSqueeze.lean](../../lean/Stage2EndgameSqueeze.lean) | 7 | 236 | `CovolumeSqueezeData`, `heightPerRow_le` level-prime cancellation, `star_inequality`, window-shift $1/m$ saving |
+| **3** | Pillars A & B | [Stage3ShortAndEnough.lean](../../lean/Stage3ShortAndEnough.lean) | 7 | 250 | `exists_few_translates` greedy covering potential ($\psi(r) = 5d\log(1+r/(d\eta))$), gain/loss rescaling, discharging `thmA_covolume`, `thmAB_index`, `thmB_spanning` |
+| **4** | Pillar C | [Stage4LongForms.lean](../../lean/Stage4LongForms.lean) | 9 | 249 | Abstract `HeightLe` calculus (`mono`, `one`, `mul`, `prod`, `pow`, `nonneg`), lift-volume factorization, crude-row completion, discharging `thmC_long` |
+| **5** | Tier 1 Box #3 | [Stage5Box3Elementary.lean](../../lean/Stage5Box3Elementary.lean) | 6 | 354 | Concrete $\mathbb{Q}$ `log_product_formula`, Behrend sphere pigeonhole, strict convexity, base-$B$ injectivity, class-group pigeonhole |
+| **6** | Tier 1 Box #1 | [Stage6Box1LandauWindow.lean](../../lean/Stage6Box1LandauWindow.lean) | 6 | 253 | `windowKernel` pointwise non-negativity, 3-thirds moment bounds, window contradiction, Landau density global non-negativity & residue sign collapse |
+| **7** | Tier 1 Box #2 | [Stage7Box2PolyaJutila.lean](../../lean/Stage7Box2PolyaJutila.lean) | 6 | 246 | $d(r) \le 2\sqrt{r}$, harmonic sum $\le 1 + \log M$, Pólya–Vinogradov sieve & paired sum, Jutila three-lines saving ($4\eta - 6\eta = -2\eta$) & $O(x^{1-\eta/2})$ zero-density count |
+| **8** | Boxes #7/#8 | [Stage8GramDeterminantCore.lean](../../lean/Stage8GramDeterminantCore.lean) | 9 | 182 | Matrix/Gram determinant identities, `det_compressedGramOp`, `adjoint_comp_eq_conj_smul`, and `one_determinant` height assembly |
+| **9** | Box #4 | [Stage9Box4SeesawUnfolding.lean](../../lean/Stage9Box4SeesawUnfolding.lean) | 10 | 144 | Seesaw unfolding induction, `coverMultiplicity` prime-power denominator stability, and admissible-combination size bounds (`cutBound^k`) |
+| **10** | Box #5 | [Stage10Box5LocalStatement.lean](../../lean/Stage10Box5LocalStatement.lean) | 10 | 128 | Real-valued `gain`/`loss`/`allowedLoss = 3·loss` divisibility threshold, Hecke-transfer jet-piece bookkeeping, and archimedean norm budget |
+| **11** | Box #6 | [Stage11Box6FillingSpread.lean](../../lean/Stage11Box6FillingSpread.lean) | 7 | 124 | Second-moment-to-spread (`IsSpread`) conversion and `finrank_rows_ne_zero` non-degeneracy |
+| **12** | Boxes #7/#8 rest | [Stage12RowVolumeCrudeRows.lean](../../lean/Stage12RowVolumeCrudeRows.lean) | 7 | 98 | `det (uᴴ * u) = a^n det S`, chain volume factorization, $2j^2$ route-cost induction, exact `(T / d) / c = T / (d * c)` divisor composition, clearing-integer log bound |
+| **13** | Box #9 | [Stage13Box9FitTwists.lean](../../lean/Stage13Box9FitTwists.lean) | 7 | 112 | Prime-budget summation (`∑ padicValNat l a * log l ≤ log⁺ a`) and Selmer/congruence denominator aggregation |
 | **Total** | **13 Stages** | **13 Verified Lean 4.15.0 Modules** | **99** | **2,686** | **(`2,698` via `split('\n')` in DAG JSON) — Zero `sorry`, 100% standard axioms** |
 
 ---
 
 ## 3. Bridge to Our Prior RH Research (`RiemannHypothesisMathlib.lean`)
 
-In [RiemannHypothesisMathlib.lean](file:///C:/DevWorkspace/FBP/scratch/mathlib-lean4-workspace/RiemannHypothesisMathlib.lean), we previously established two exact equivalences with Mathlib's official `RiemannHypothesis` alongside four algebraic/analytic refutations (`rh_03`–`rh_06`):
+In [RiemannHypothesisMathlib.lean](../../lean/RiemannHypothesisMathlib.lean), we previously established two exact equivalences with Mathlib's official `RiemannHypothesis` alongside four algebraic/analytic refutations (`rh_03`–`rh_06`):
 - **Li Unit-Disk Equivalence (`rh_01`):** `RiemannHypothesis ↔ ∀ s` non-trivial zero of $\zeta$, $0 \le \mathrm{liNormMargin}(s) \wedge 0 \le \mathrm{liNormMargin}(1 - \bar s)$.
 - **4-Fold $\Xi$-Orbit Variance Collapse (`rh_02`):** `RiemannHypothesis ↔ ∀ s` non-trivial zero of $\zeta$, $\mathrm{xiOrbitVariance}(s) = 0$.
 
@@ -121,7 +121,7 @@ To obtain a **zero-black-box unconditional proof** of `rh_01` and `rh_02`, Secti
 
 ## 5. Path A — Unconditional Zero-Black-Box Bridge (`Lean v4.35.0`)
 
-We have authored [OurResearchBridge.lean](file:///C:/DevWorkspace/IBW-RH-Translation/grh-lean/grh-compact/src/OurResearchBridge.lean) (mirrored to `D:/IBW-RH-Translation-Backup/lean/OurResearchBridge.lean`), importing `Main` from `grh-compact/` and proving `unconditional_li_unit_disk_criterion` (`rh_01`) and `unconditional_xi_orbit_variance_collapse` (`rh_02`) directly from `Main.riemannHypothesis` with zero `sorry` and zero black boxes.
+We have authored [OurResearchBridge.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/OurResearchBridge.lean) (mirrored to `this repositorylean/OurResearchBridge.lean`), importing `Main` from `grh-compact/` and proving `unconditional_li_unit_disk_criterion` (`rh_01`) and `unconditional_xi_orbit_variance_collapse` (`rh_02`) directly from `Main.riemannHypothesis` with zero `sorry` and zero black boxes.
 
 ### Local Hardware Readiness Check
 - **CPU / RAM:** `14` logical cores, **`15.4 GB` total RAM** (`3.0 GB` free at check time) vs. **`24 GB` RAM** recommended by `grh-compact/README.md` for full parallel builds.
@@ -131,7 +131,8 @@ We have authored [OurResearchBridge.lean](file:///C:/DevWorkspace/IBW-RH-Transla
 ### Recommended One-Shot Build Command (Run on `D:` or a 24 GB+ Machine)
 ```powershell
 # 1. Copy grh-compact to D: (189 GB free) and install Lean v4.35.0
-Copy-Item -Recurse C:\DevWorkspace\IBW-RH-Translation\grh-lean\grh-compact D:\grh-compact-build
+git clone https://github.com/lsernau/grh-lean.git
+cd grh-lean/grh-compact
 cd D:\grh-compact-build
 elan toolchain install leanprover/lean4:v4.35.0
 

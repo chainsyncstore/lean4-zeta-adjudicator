@@ -1,13 +1,13 @@
 # RH / GRH Formal Proof Architecture & Simplification Blueprint (`grh-compact`)
 
 > [!IMPORTANT]
-> Every file count, line count, theorem name, and line range in this blueprint is extracted deterministically (`0` LLM) from the local clone at `C:/DevWorkspace/IBW-RH-Translation/grh-lean/grh-compact` (`lsernau/grh-lean`, compact edition of Levent Alpöge & Claude's Lean 4 proof of GRH/RH) and cross-checked against [RH-COMPACT-SPINE-DAG.json](file:///C:/DevWorkspace/IBW-RH-Translation/RH-COMPACT-SPINE-DAG.json).
+> Every file count, line count, theorem name, and line range in this blueprint is extracted deterministically (`0` LLM) from the local clone at `grh-compact/` (`lsernau/grh-lean`, compact edition of Levent Alpöge & Claude's Lean 4 proof of GRH/RH) and cross-checked against [RH-COMPACT-SPINE-DAG.json](./RH-COMPACT-SPINE-DAG.json).
 
 ---
 
 ## 1. Executive Summary: What Is Actually Inside `grh-compact/`?
 
-The raw original proof (`grh/`) is **480,385 lines** across 811 `.lean` files (`grh/src/`: 803 files, 477,927 lines), while the compact edition (`grh-compact/src/`) distills the entire Lean 4 proof of GRH and RH into **113,621 total lines** (**94,837 non-blank lines excluding `--` line comments**, ~76,000 pure code lines excluding block comments, **9,128 declarations**) across **794 `.lean` files** — with **100% reachability** from [Main.lean](file:///C:/DevWorkspace/IBW-RH-Translation/grh-lean/grh-compact/src/Main.lean) (`0` unreachable files) and only the 3 standard axioms (`propext`, `Classical.choice`, `Quot.sound`).
+The raw original proof (`grh/`) is **480,385 lines** across 811 `.lean` files (`grh/src/`: 803 files, 477,927 lines), while the compact edition (`grh-compact/src/`) distills the entire Lean 4 proof of GRH and RH into **113,621 total lines** (**94,837 non-blank lines excluding `--` line comments**, ~76,000 pure code lines excluding block comments, **9,128 declarations**) across **794 `.lean` files** — with **100% reachability** from [Main.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Main.lean) (`0` unreachable files) and only the 3 standard axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 Crucially, our 0-LLM DAG extraction reveals an immediate structural lever for simplification and translation:
 
@@ -132,34 +132,34 @@ flowchart TD
 ## 4. Verbatim Disk-Grounded Key Theorems Along the Spine
 
 1. **Statements & Final Assembly**
-   - [Statements.lean](file:///C:/DevWorkspace/IBW-RH-Translation/grh-lean/grh-compact/src/Statements.lean#L3-L16): `RiemannZetaZerosOnLine`, `DirichletLNonvanishingRightOfHalf`, `DirichletLZerosOnLine`, `PrimitiveDirichletLZerosOnLine` (imports only `Mathlib`).
-   - [Main.lean](file:///C:/DevWorkspace/IBW-RH-Translation/grh-lean/grh-compact/src/Main.lean#L4-L13): `riemannHypothesis : RiemannHypothesis := New.zeta_zeros_on_line New.grh` and all 4 GRH/RH corollaries.
-2. **Top-Level Endgame Spine** — [New/Main.lean](file:///C:/DevWorkspace/IBW-RH-Translation/grh-lean/grh-compact/src/New/Main.lean#L121-L204)
-   - `star_inequality` ([L121-L145](file:///C:/DevWorkspace/IBW-RH-Translation/grh-lean/grh-compact/src/New/Main.lean#L121-L145)): `D.m * D.remainder ≤ D.logB ^ 2 * D.budget`.
-   - `eventually_primeError_le_rpow` ([L149-L167](file:///C:/DevWorkspace/IBW-RH-Translation/grh-lean/grh-compact/src/New/Main.lean#L149-L167)): `∀ᶠ x in atTop, primeError P.d P.N₀ x ≤ x ^ (8 * ε + 2⁻¹ - 1)`.
-   - `New.grh` ([L174-L190](file:///C:/DevWorkspace/IBW-RH-Translation/grh-lean/grh-compact/src/New/Main.lean#L174-L190)): passes to modulus `N₀ = 18480 * q` and applies `entireL_ne_zero_of_primeError_le`.
-   - `New.zeros_on_line` ([L194-L196](file:///C:/DevWorkspace/IBW-RH-Translation/grh-lean/grh-compact/src/New/Main.lean#L194-L196)) & `New.zeta_zeros_on_line` ([L200-L204](file:///C:/DevWorkspace/IBW-RH-Translation/grh-lean/grh-compact/src/New/Main.lean#L200-L204)).
-3. **Theorems A & B** — [New/Endgame/ShortAndEnough.lean](file:///C:/DevWorkspace/IBW-RH-Translation/grh-lean/grh-compact/src/New/Endgame/ShortAndEnough.lean#L48-L178)
-   - `Data.heightPerRow_le` ([L48-L70](file:///C:/DevWorkspace/IBW-RH-Translation/grh-lean/grh-compact/src/New/Endgame/ShortAndEnough.lean#L48-L70)), `Data.remainder_eq` ([L86-L112](file:///C:/DevWorkspace/IBW-RH-Translation/grh-lean/grh-compact/src/New/Endgame/ShortAndEnough.lean#L86-L112)).
-   - **Theorem A** `Data.short_forms` ([L138-L168](file:///C:/DevWorkspace/IBW-RH-Translation/grh-lean/grh-compact/src/New/Endgame/ShortAndEnough.lean#L138-L168)).
-   - **Theorem B** `Data.enough_forms` ([L173-L178](file:///C:/DevWorkspace/IBW-RH-Translation/grh-lean/grh-compact/src/New/Endgame/ShortAndEnough.lean#L173-L178)).
-4. **Theorem C** — [New/Endgame/LongForms.lean](file:///C:/DevWorkspace/IBW-RH-Translation/grh-lean/grh-compact/src/New/Endgame/LongForms.lean#L19-L92)
-   - `Data.heightLe_volume_ratio_sq` ([L19-L32](file:///C:/DevWorkspace/IBW-RH-Translation/grh-lean/grh-compact/src/New/Endgame/LongForms.lean#L19-L32)), `Data.heightLe_volume_rows` ([L39-L58](file:///C:/DevWorkspace/IBW-RH-Translation/grh-lean/grh-compact/src/New/Endgame/LongForms.lean#L39-L58)).
-   - **Theorem C** `Data.integral_forms_long` ([L63-L71](file:///C:/DevWorkspace/IBW-RH-Translation/grh-lean/grh-compact/src/New/Endgame/LongForms.lean#L63-L71)).
-   - `Data.exists_family_covolumeSq_le` ([L78-L92](file:///C:/DevWorkspace/IBW-RH-Translation/grh-lean/grh-compact/src/New/Endgame/LongForms.lean#L78-L92)).
-5. **Pillar 0 (Analytic Reduction)** — [New/Endgame/OneSidedCriterion.lean](file:///C:/DevWorkspace/IBW-RH-Translation/grh-lean/grh-compact/src/New/Endgame/OneSidedCriterion.lean#L28-L99) & [New/Endgame/PrimeError.lean](file:///C:/DevWorkspace/IBW-RH-Translation/grh-lean/grh-compact/src/New/Endgame/PrimeError.lean#L25-L111)
-   - `entireL_ne_zero_of_primeError_le` ([L28-L36](file:///C:/DevWorkspace/IBW-RH-Translation/grh-lean/grh-compact/src/New/Endgame/OneSidedCriterion.lean#L28-L36)), `IsPolar.exists_window_sub_mul_le` ([L73-L99](file:///C:/DevWorkspace/IBW-RH-Translation/grh-lean/grh-compact/src/New/Endgame/OneSidedCriterion.lean#L73-L99)).
-   - `primeError` ([L38-L39](file:///C:/DevWorkspace/IBW-RH-Translation/grh-lean/grh-compact/src/New/Endgame/PrimeError.lean#L38-L39)), `primeError_eq_sum` ([L60-L64](file:///C:/DevWorkspace/IBW-RH-Translation/grh-lean/grh-compact/src/New/Endgame/PrimeError.lean#L60-L64)), `isPolar_primeError` ([L69-L111](file:///C:/DevWorkspace/IBW-RH-Translation/grh-lean/grh-compact/src/New/Endgame/PrimeError.lean#L69-L111)).
-6. **Admissible Data Existence** — [New/Data/DataExist.lean](file:///C:/DevWorkspace/IBW-RH-Translation/grh-lean/grh-compact/src/New/Data/DataExist.lean#L20-L108)
-   - `exists_three_term_free` ([L20-L36](file:///C:/DevWorkspace/IBW-RH-Translation/grh-lean/grh-compact/src/New/Data/DataExist.lean#L20-L36)), `exists_mul_principal` ([L41-L45](file:///C:/DevWorkspace/IBW-RH-Translation/grh-lean/grh-compact/src/New/Data/DataExist.lean#L41-L45)), `exists_data` ([L49-L108](file:///C:/DevWorkspace/IBW-RH-Translation/grh-lean/grh-compact/src/New/Data/DataExist.lean#L49-L108)).
+   - [Statements.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Statements.lean#L3-L16): `RiemannZetaZerosOnLine`, `DirichletLNonvanishingRightOfHalf`, `DirichletLZerosOnLine`, `PrimitiveDirichletLZerosOnLine` (imports only `Mathlib`).
+   - [Main.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Main.lean#L4-L13): `riemannHypothesis : RiemannHypothesis := New.zeta_zeros_on_line New.grh` and all 4 GRH/RH corollaries.
+2. **Top-Level Endgame Spine** — [New/Main.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L121-L204)
+   - `star_inequality` ([L121-L145](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L121-L145)): `D.m * D.remainder ≤ D.logB ^ 2 * D.budget`.
+   - `eventually_primeError_le_rpow` ([L149-L167](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L149-L167)): `∀ᶠ x in atTop, primeError P.d P.N₀ x ≤ x ^ (8 * ε + 2⁻¹ - 1)`.
+   - `New.grh` ([L174-L190](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L174-L190)): passes to modulus `N₀ = 18480 * q` and applies `entireL_ne_zero_of_primeError_le`.
+   - `New.zeros_on_line` ([L194-L196](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L194-L196)) & `New.zeta_zeros_on_line` ([L200-L204](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L200-L204)).
+3. **Theorems A & B** — [New/Endgame/ShortAndEnough.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L48-L178)
+   - `Data.heightPerRow_le` ([L48-L70](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L48-L70)), `Data.remainder_eq` ([L86-L112](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L86-L112)).
+   - **Theorem A** `Data.short_forms` ([L138-L168](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L138-L168)).
+   - **Theorem B** `Data.enough_forms` ([L173-L178](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L173-L178)).
+4. **Theorem C** — [New/Endgame/LongForms.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean#L19-L92)
+   - `Data.heightLe_volume_ratio_sq` ([L19-L32](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean#L19-L32)), `Data.heightLe_volume_rows` ([L39-L58](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean#L39-L58)).
+   - **Theorem C** `Data.integral_forms_long` ([L63-L71](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean#L63-L71)).
+   - `Data.exists_family_covolumeSq_le` ([L78-L92](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean#L78-L92)).
+5. **Pillar 0 (Analytic Reduction)** — [New/Endgame/OneSidedCriterion.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/OneSidedCriterion.lean#L28-L99) & [New/Endgame/PrimeError.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/PrimeError.lean#L25-L111)
+   - `entireL_ne_zero_of_primeError_le` ([L28-L36](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/OneSidedCriterion.lean#L28-L36)), `IsPolar.exists_window_sub_mul_le` ([L73-L99](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/OneSidedCriterion.lean#L73-L99)).
+   - `primeError` ([L38-L39](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/PrimeError.lean#L38-L39)), `primeError_eq_sum` ([L60-L64](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/PrimeError.lean#L60-L64)), `isPolar_primeError` ([L69-L111](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/PrimeError.lean#L69-L111)).
+6. **Admissible Data Existence** — [New/Data/DataExist.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/DataExist.lean#L20-L108)
+   - `exists_three_term_free` ([L20-L36](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/DataExist.lean#L20-L36)), `exists_mul_principal` ([L41-L45](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/DataExist.lean#L41-L45)), `exists_data` ([L49-L108](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/DataExist.lean#L49-L108)).
 
 ---
 
 ## 5. Modular Simplification & Translation Strategy (Bridging to Our Research)
 
-Our existing local RH formalization in [RiemannHypothesisMathlib.lean](file:///C:/DevWorkspace/FBP/scratch/riemann-hypothesis-adjudicator-20261023-01/lean/RiemannHypothesisMathlib.lean#L88-L267) already proves direct Mathlib equivalences (`rh_01_mathlib_riemannHypothesis_iff_li_unit_disk`, `rh_02_mathlib_riemannHypothesis_iff_zero_orbit_variance`) and exact counterexamples/refutations (`rh_03`–`rh_06`) in Lean 4.
+Our existing local RH formalization in [RiemannHypothesisMathlib.lean](../../lean/RiemannHypothesisMathlib.lean#L88-L267) already proves direct Mathlib equivalences (`rh_01_mathlib_riemannHypothesis_iff_li_unit_disk`, `rh_02_mathlib_riemannHypothesis_iff_zero_orbit_variance`) and exact counterexamples/refutations (`rh_03`–`rh_06`) in Lean 4.
 
-Rather than porting 113,621 lines monolithically, we can **translate and simplify in 4 clean, independently verifiable stages**, using `ibw-compiler` (Lean 4 backend) to freeze and machine-check each module as we go:
+Rather than porting 113,621 lines monolithically, we can **translate and simplify in 4 clean, independently verifiable stages**, using Lean 4.15.0 (`lake env lean`) (Lean 4 backend) to freeze and machine-check each module as we go:
 
 | Stage | Target Pillar | Source Footprint | Translation / Simplification Objective |
 |---|---|---:|---|
@@ -169,4 +169,4 @@ Rather than porting 113,621 lines monolithically, we can **translate and simplif
 | **Stage 4** | **Pillar C Simplification** (Integral forms are long: Determinant, Exchange, Selmer/Twists) | ~90 `New/` files | Distill the product-formula lower bound (`HeightLe.nonneg`), lift-volume ratio factorization, and `IsFitFamily` twist existence into modular components, targeting the sharpest simplification opportunities. |
 
 > [!NOTE]
-> **Build Resource Guardrail:** Full `lake build` of upstream `grh-compact/` requires Lean `v4.35.0`, 24 GB RAM, and 1–2+ hours on 12 cores. By translating Stage 1 and Stage 2 into our own clean Lean 4 workspace (checked by `ibw-compiler`), we get **fast, sub-minute local verification** while preserving 100% mathematical fidelity to the proven spine.
+> **Build Resource Guardrail:** Full `lake build` of upstream `grh-compact/` requires Lean `v4.35.0`, 24 GB RAM, and 1–2+ hours on 12 cores. By translating Stage 1 and Stage 2 into our own clean Lean 4 workspace (checked by Lean 4.15.0 (`lake env lean`)), we get **fast, sub-minute local verification** while preserving 100% mathematical fidelity to the proven spine.
