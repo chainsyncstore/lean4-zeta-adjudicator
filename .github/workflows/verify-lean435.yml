@@ -1,0 +1,80 @@
+name: Verify Lean 4.35 RH bridge
+
+on:
+  push:
+    branches: [verify/lean-4.35-bridge]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    env:
+      UPSTREAM_REV: 72fead102f663d5c7a407964a13dc0cf9d977207
+      MATHLIB_REV: 56a005855ea17e0b0958f73ec801ae140b0a1679
+      LEAN_NUM_THREADS: "3"
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+
+      - name: Prepare runner and pinned sources
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc
+          df -h "$RUNNER_TEMP"
+          git init -q "$RUNNER_TEMP/grh-lean"
+          git -C "$RUNNER_TEMP/grh-lean" remote add origin https://github.com/lsernau/grh-lean.git
+          git -C "$RUNNER_TEMP/grh-lean" fetch --depth=1 origin "$UPSTREAM_REV"
+          git -C "$RUNNER_TEMP/grh-lean" checkout -q --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/grh-lean" rev-parse HEAD)" = "$UPSTREAM_REV"
+          cd "$RUNNER_TEMP/grh-lean/grh-compact"
+          test "$(cat lean-toolchain)" = "leanprover/lean4:v4.35.0"
+          test "$(jq -r '.packages[] | select(.name == "mathlib").rev' lake-manifest.json)" = "$MATHLIB_REV"
+          curl --fail --location --silent --show-error --retry 3 \
+            https://github.com/leanprover/lean4/releases/download/v4.35.0/lean-4.35.0-linux.tar.zst \
+            | tar --zstd -xf - -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.35.0-linux/bin" >> "$GITHUB_PATH"
+
+      - name: Build upstream Main
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/grh-lean/grh-compact"
+          lean --version
+          lake --version
+          echo "Upstream $(git rev-parse HEAD)"
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB_REV"
+          lake --fail-fast build +Main:olean
+
+      - name: Compile the published bridge and verify its axioms
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/grh-lean/grh-compact"
+          cp "$GITHUB_WORKSPACE/bridge-v435/OurResearchBridge.lean" OurResearchBridge.lean
+          sha256sum OurResearchBridge.lean
+          lake env lean -o .lake/build/lib/lean/OurResearchBridge.olean OurResearchBridge.lean
+          cat > PrintBridgeAxioms.lean <<'LEAN'
+          import OurResearchBridge
+          #print axioms OurResearchBridge.unconditional_li_unit_disk_criterion
+          #print axioms OurResearchBridge.unconditional_xi_orbit_variance_collapse
+          LEAN
+          lake env lean PrintBridgeAxioms.lean | tee axioms.txt
+          python3 - <<'PY'
+          import pathlib
+          import re
+
+          output = pathlib.Path("axioms.txt").read_text()
+          expected = {"propext", "Classical.choice", "Quot.sound"}
+          for theorem in ("unconditional_li_unit_disk_criterion", "unconditional_xi_orbit_variance_collapse"):
+              name = "OurResearchBridge." + theorem
+              match = re.search(r"'" + re.escape(name) + r"' depends on axioms:\s*\[([^\]]*)\]", output)
+              if not match or {item.strip() for item in match[1].split(",")} != expected:
+                  raise SystemExit(f"Unexpected or missing axiom report for {name}")
+          PY
