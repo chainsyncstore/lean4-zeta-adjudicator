@@ -2,8 +2,8 @@
 
 > [!IMPORTANT]
 > **Lean 4.15.0 + Mathlib Modules:**
-> - [ZetaZeroLocator.lean](file:///C:/DevWorkspace/FBP/scratch/mathlib-lean4-workspace/ZetaZeroLocator.lean) (`RH-10`: `9` theorems — unconditional Schwarz reflection, critical-line realness, and IVT zero-location engine directly on Mathlib's `riemannZeta` / `completedRiemannZeta`).
-> - [ZetaZeroBrackets.lean](file:///C:/DevWorkspace/FBP/scratch/mathlib-lean4-workspace/ZetaZeroBrackets.lean) (`RH-11`, `RH-12`: `10` theorems — Riemann–Siegel phase $\vartheta_{\mathrm{approx}}(t)$, Riemann–von Mangoldt identity, unique Gram points $g_0 \in [17, 19]$ and $g_1 \in [23, 24]$, and certified $N = 1$ sign changes on $[14, 15]$, $[20, 22]$, $[24, 26]$).
+> - [`lean/ZetaZeroLocator.lean`](../lean/ZetaZeroLocator.lean) (`RH-10`: `9` theorems — unconditional Schwarz reflection, critical-line realness, and IVT zero-location engine directly on Mathlib's `riemannZeta` / `completedRiemannZeta`).
+> - [`lean/ZetaZeroBrackets.lean`](../lean/ZetaZeroBrackets.lean) (`RH-11`, `RH-12`: `10` theorems — Riemann–Siegel phase $\vartheta_{\mathrm{approx}}(t)$, Riemann–von Mangoldt identity, unique Gram points $g_0 \in [17, 19]$ and $g_1 \in [23, 24]$, and certified $N = 1$ sign changes on $[14, 15]$, $[20, 22]$, $[24, 26]$).
 > - **Total:** `19` kernel-checked theorems, zero `sorry`, zero custom axioms, `[propext, Classical.choice, Quot.sound]`.
 
 ---
