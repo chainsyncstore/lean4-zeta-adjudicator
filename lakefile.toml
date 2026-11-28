@@ -1,5 +1,5 @@
 name = "riemann-hypothesis-lean4-adjudicator"
-version = "0.3.0"
+version = "0.4.0"
 defaultTargets = [
   "RiemannHypothesisMathlib",
   "RiemannHypothesisAdjudication",
@@ -15,7 +15,9 @@ defaultTargets = [
   "Stage10Box5LocalStatement",
   "Stage11Box6FillingSpread",
   "Stage12RowVolumeCrudeRows",
-  "Stage13Box9FitTwists"
+  "Stage13Box9FitTwists",
+  "ZetaZeroLocator",
+  "ZetaZeroBrackets"
 ]
 
 [[require]]
@@ -97,3 +99,13 @@ roots = ["Stage12RowVolumeCrudeRows"]
 name = "Stage13Box9FitTwists"
 srcDir = "lean"
 roots = ["Stage13Box9FitTwists"]
+
+[[lean_lib]]
+name = "ZetaZeroLocator"
+srcDir = "lean"
+roots = ["ZetaZeroLocator"]
+
+[[lean_lib]]
+name = "ZetaZeroBrackets"
+srcDir = "lean"
+roots = ["ZetaZeroBrackets"]
