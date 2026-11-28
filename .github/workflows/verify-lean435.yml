@@ -2,7 +2,10 @@ name: Verify Lean 4.35 RH bridge
 
 on:
   push:
-    branches: [verify/lean-4.35-bridge]
+    branches: [main]
+    paths:
+      - 'bridge-v435/**'
+      - '.github/workflows/verify-lean435.yml'
   workflow_dispatch:
 
 permissions:
