@@ -10,7 +10,7 @@
 
 We present a structured, human-readable, and machine-checked distillation of the formal proof of the Generalized Riemann Hypothesis (GRH) and Riemann Hypothesis (RH) in `lsernau/grh-lean` (`grh-compact/`), bridging it directly to our prior Mathlib formalization of the Li unit-disk criterion and 4-fold Riemann $\Xi$-orbit variance ([RiemannHypothesisMathlib.lean](../../lean/RiemannHypothesisMathlib.lean)).
 
-Using a deterministic 0-LLM dependency DAG extractor (static import-graph analysis) and a reproducible Lean 4 verification workflow (Lean 4.15.0 (`lake env lean`)), we decompose the 113,621-line compact proof into **13 modular Lean 4.15.0 libraries** comprising **99 kernel-checked theorems** (`2,698` total lines, `0` `sorry`, `0` custom axioms, depending exclusively on `[propext, Classical.choice, Quot.sound]`). Every stage has passed an independent read-only audit and a 0-LLM workspace-digest release gate. Crucially, we maintain a strict, transparent boundary between (i) the algebraic, combinatorial, linear-algebraic, and quantitative analytic engines proved completely from scratch in Lean `v4.15.0`, and (ii) the deep automorphic, adelic, and Selmer-group existence theorems that remain upstream in `grh-compact/src/`.
+Using deterministic static import-graph analysis and reproducible Lean 4.15.0 verification (`lake env lean`), we decompose the 113,621-line compact proof into **13 modular Lean 4.15.0 libraries** comprising **99 kernel-checked theorems** (`2,698` total lines, `0` `sorry`, `0` custom axioms, depending exclusively on `[propext, Classical.choice, Quot.sound]`). Every stage has passed an independent read-only audit. Crucially, we maintain a strict, transparent boundary between (i) the algebraic, combinatorial, linear-algebraic, and quantitative analytic engines proved completely from scratch in Lean `v4.15.0`, and (ii) the deep automorphic, adelic, and Selmer-group existence theorems that remain upstream in `grh-compact/src/`.
 
 ---
 
@@ -69,7 +69,7 @@ flowchart TD
 
 ## 2. Complete 13-Stage Verified Inventory (`99 / 99` Theorems)
 
-Every module below is registered in [lakefile.toml](../../lakefile.toml), registered in `lakefile.toml`, kernel-checked with `exitCode: 0`, and restricted to `[propext, Classical.choice, Quot.sound]`:
+Every module below is registered in [lakefile.toml](../../lakefile.toml), kernel-checked with `exitCode: 0`, and restricted to `[propext, Classical.choice, Quot.sound]`:
 
 | Stage | Target / Box | Lean 4.15.0 Module | Theorems | Lines | Core Verified Mathematics |
 |---:|---|---|---:|---:|---|
@@ -92,11 +92,13 @@ Every module below is registered in [lakefile.toml](../../lakefile.toml), regist
 
 ## 3. Bridge to Our Prior RH Research (`RiemannHypothesisMathlib.lean`)
 
-In [RiemannHypothesisMathlib.lean](../../lean/RiemannHypothesisMathlib.lean), we previously established two exact equivalences with Mathlib's official `RiemannHypothesis` alongside four algebraic/analytic refutations (`rh_03`–`rh_06`):
+In [RiemannHypothesisMathlib.lean](../../lean/RiemannHypothesisMathlib.lean), we previously established two exact equivalences with Mathlib's official `RiemannHypothesis` alongside analytic counterexamples, Euler–Maclaurin/Robin bounds, Fejér–Kondratiev zero-free region deductions, and Weil spectral-pairing witnesses (`rh_03`–`rh_09`):
 - **Li Unit-Disk Equivalence (`rh_01`):** `RiemannHypothesis ↔ ∀ s` non-trivial zero of $\zeta$, $0 \le \mathrm{liNormMargin}(s) \wedge 0 \le \mathrm{liNormMargin}(1 - \bar s)$.
 - **4-Fold $\Xi$-Orbit Variance Collapse (`rh_02`):** `RiemannHypothesis ↔ ∀ s` non-trivial zero of $\zeta$, $\mathrm{xiOrbitVariance}(s) = 0$.
 
 Stage 1 (`stage1_rh_nonvanishing_implies_li_unit_disk` and `stage1_rh_nonvanishing_implies_zero_orbit_variance`) connects the Alpöge–Claude half-plane non-vanishing theorem directly into both `rh_01` and `rh_02`.
+
+As a companion extension for **locating** the nontrivial zeros along the critical line (`RH-10`–`RH-12`, `19` kernel-checked theorems), see [RH_10_11_12_ZERO_LOCATOR.md](../RH_10_11_12_ZERO_LOCATOR.md), [ZetaZeroLocator.lean](../../lean/ZetaZeroLocator.lean), and [ZetaZeroBrackets.lean](../../lean/ZetaZeroBrackets.lean).
 
 ---
 
@@ -119,27 +121,29 @@ To obtain a **zero-black-box unconditional proof** of `rh_01` and `rh_02`, Secti
 
 ---
 
-## 5. Path A — Unconditional Zero-Black-Box Bridge (`Lean v4.35.0`)
+## 5. Path A — CI-Verified Unconditional Bridge (`Lean v4.35.0`)
 
-We have authored [OurResearchBridge.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/OurResearchBridge.lean) (mirrored to `this repositorylean/OurResearchBridge.lean`), importing `Main` from `grh-compact/` and proving `unconditional_li_unit_disk_criterion` (`rh_01`) and `unconditional_xi_orbit_variance_collapse` (`rh_02`) directly from `Main.riemannHypothesis` with zero `sorry` and zero black boxes.
+[`bridge-v435/OurResearchBridge.lean`](../../bridge-v435/OurResearchBridge.lean) is a standalone thin Lean `v4.35.0` bridge that imports `Main` from `lsernau/grh-lean` (`grh-compact/`, pinned to commit `72fead102f663d5c7a407964a13dc0cf9d977207`) and proves `unconditional_li_unit_disk_criterion` (`rh_01`) and `unconditional_xi_orbit_variance_collapse` (`rh_02`) directly from `Main.riemannHypothesis` with zero `sorry` and zero custom axioms.
 
-### Local Hardware Readiness Check
-- **CPU / RAM:** `14` logical cores, **`15.4 GB` total RAM** (`3.0 GB` free at check time) vs. **`24 GB` RAM** recommended by `grh-compact/README.md` for full parallel builds.
-- **Disk Space:** `C:` has **`19.3 GB` free** (insufficient for Mathlib `v4.35.0` cache + 794 `.olean`s), while **`D:` has `189.0 GB` free**.
-- **Toolchain:** `elan` currently has `leanprover/lean4:v4.15.0` installed.
+### Continuous Integration Verification
+The workflow [`.github/workflows/verify-lean435.yml`](../../.github/workflows/verify-lean435.yml) builds the pinned upstream `Main` on `ubuntu-24.04` with Lean `v4.35.0` and Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`, compiles `bridge-v435/OurResearchBridge.lean`, and programmatically asserts that `#print axioms` reports exactly `{propext, Classical.choice, Quot.sound}` for both bridge theorems:
 
-### Recommended One-Shot Build Command (Run on `D:` or a 24 GB+ Machine)
-```powershell
-# 1. Copy grh-compact to D: (189 GB free) and install Lean v4.35.0
+- **`main` CI run (verified `success`):** [Run `46180564756`](https://github.com/chainsyncstore/lean4-zeta-adjudicator/actions/runs/46180564756)
+- **PR #1 branch CI run (verified `success`):** [Run `46155144826`](https://github.com/chainsyncstore/lean4-zeta-adjudicator/actions/runs/46155144826)
+
+### Reproducing Locally (`Lean v4.35.0`)
+```bash
 git clone https://github.com/lsernau/grh-lean.git
-cd grh-lean/grh-compact
-cd D:\grh-compact-build
-elan toolchain install leanprover/lean4:v4.35.0
-
-# 2. Fetch prebuilt Mathlib cache and build with bounded parallelism (-j 2 for 15.4 GB RAM)
+cd grh-lean
+git checkout 72fead102f663d5c7a407964a13dc0cf9d977207
+cd grh-compact
 lake exe cache get
-lake build -j 2 Main OurResearchBridge
-
-# 3. Verify standard axioms only
-lake env lean -c "import OurResearchBridge; #print axioms OurResearchBridge.unconditional_li_unit_disk_criterion; #print axioms OurResearchBridge.unconditional_xi_orbit_variance_collapse"
+lake --fail-fast build +Main:olean
+cp /path/to/lean4-zeta-adjudicator/bridge-v435/OurResearchBridge.lean OurResearchBridge.lean
+lake env lean -o .lake/build/lib/lean/OurResearchBridge.olean OurResearchBridge.lean
+lake env lean --stdin <<'EOF'
+import OurResearchBridge
+#print axioms OurResearchBridge.unconditional_li_unit_disk_criterion
+#print axioms OurResearchBridge.unconditional_xi_orbit_variance_collapse
+EOF
 ```
